@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Greywater IoT | Simulasi ESP32</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div><span class="eyebrow">ESP32 • SMART WATER REUSE • UTS PRD</span><h1>Dashboard Pengolahan Greywater</h1>
+<p>Simulasi pengolahan air bekas mandi — berjalan di browser, tanpa hardware.</p></div><span class="pill" id="connection">● SIMULASI AKTIF</span></header>
+<main>
+<section class="toolbar"><div><b>Status sistem</b><span id="systemStatus" class="status good">SIAP</span></div>
+<div class="actions"><button id="start">Mulai otomatis</button><button id="stop" class="secondary">Berhenti</button><button id="reset" class="ghost">Reset</button></div></section>
+<section class="grid metrics">
+<article class="metric"><span>pH</span><strong id="ph">7.2</strong><small>Rentang demo 6,5–8,5</small></article>
+<article class="metric"><span>TDS</span><strong id="tds">420</strong><small>mg/L • indikator</small></article>
+<article class="metric"><span>Kekeruhan</span><strong id="turb">4.1</strong><small>NTU* • simulasi</small></article>
+<article class="metric"><span>Level bak sumber</span><strong id="level">68</strong><small>% kapasitas</small></article></section>
+<section class="grid two">
+<article class="panel"><div class="panelhead"><h2>Alur pengolahan</h2><span id="stage" class="tag">Menunggu</span></div>
+<div class="process"><div class="step active" id="s1">01<br><b>Bak sumber</b></div><div class="step" id="s2">02<br><b>Pra-filter</b></div><div class="step" id="s3">03<br><b>Media filter</b></div><div class="step" id="s4">04<br><b>Bak hasil</b></div></div>
+<canvas id="chart" width="700" height="230"></canvas><small>*Nilai turbidity sintetis, bukan hasil ukur NTU.</small></article>
+<article class="panel"><h2>Kontrol aktuator otomatis</h2>
+<div class="actuator"><span>Pompa transfer</span><b id="pump" class="off">MATI</b></div>
+<div class="actuator"><span>Katup keluaran</span><b id="valve" class="off">TERTUTUP</b></div>
+<div class="actuator"><span>Mode kontrol</span><b>AUTOMATIS</b></div>
+<div class="notice" id="notice">Tekan “Mulai otomatis” atau pilih skenario uji dosen.</div>
+<h3>Aturan pengaman</h3><ul><li>Sensor tidak valid → pompa OFF dan katup tertutup.</li><li>Level sumber rendah/bak hasil penuh → pompa OFF.</li><li>Indikator di luar rentang demo → keluaran ditahan.</li><li>Wi-Fi putus tidak menghentikan interlock lokal (disimulasikan).</li></ul></article>
+</section>
+<section class="panel"><h2>Panel uji dosen (fault injection)</h2><p class="muted">Pilih skenario untuk membuktikan respons sistem. Setelah uji, tekan Reset.</p>
+<div class="actions test-actions"><button class="test" data-test="normal">Kondisi normal</button><button class="test" data-test="sensor">Sensor gagal</button><button class="test" data-test="low">Level sumber rendah</button><button class="test" data-test="full">Bak hasil penuh</button><button class="test" data-test="quality">Kualitas di luar rentang</button><button class="test" data-test="wifi">Wi-Fi terputus</button></div>
+<p id="testResult" class="test-result">Belum ada skenario uji dipilih.</p></section>
+<section class="panel"><div class="panelhead"><h2>Riwayat pembacaan</h2><button class="ghost" id="export">Unduh CSV</button></div>
+<div class="tablewrap"><table><thead><tr><th>Waktu</th><th>pH</th><th>TDS</th><th>Turbidity</th><th>Level</th><th>Status</th></tr></thead><tbody id="history"></tbody></table></div></section>
+<section class="panel"><h2>Arsitektur singkat</h2><div class="architecture"><span>Sensor pH / TDS / turbidity / level</span><b>→</b><span>ESP32: validasi + interlock</span><b>→</b><span>Driver relay/MOSFET</span><b>→</b><span>Pompa / katup</span><b>↔</b><span>Dashboard Wi-Fi</span></div></section>
+<footer><b>Catatan akademik & keselamatan:</b> data adalah sintetis untuk demonstrasi logika kontrol, bukan hasil pengukuran air sebenarnya. Sensor pH/TDS/turbidity tidak membuktikan keamanan mikrobiologi atau kimia. Air hasil tidak untuk diminum. Pemanfaatan non-potable harus menunggu uji laboratorium dan memenuhi ketentuan setempat.</footer>
+</main><script src="app.js"></script></body></html>
